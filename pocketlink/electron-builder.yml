@@ -1,0 +1,44 @@
+appId: com.pocketlink.app
+productName: PocketLink
+copyright: Copyright © 2026 PocketLink Contributors
+directories:
+  buildResources: assets
+  output: dist
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: phone
+    to: phone
+  - from: assets
+    to: assets
+asarUnpack:
+  - "**/node_modules/@nut-tree-fork/**"
+win:
+  icon: assets/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  icon: assets/icon.png
+  category: public.app-category.utilities
+  extendInfo:
+    NSLocalNetworkUsageDescription: PocketLink uses your local Wi-Fi network to pair with your phone and transfer files, clipboard text, and remote input.
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+linux:
+  icon: assets/icon.png
+  category: Utility
+  target:
+    - target: AppImage
+      arch:
+        - x64

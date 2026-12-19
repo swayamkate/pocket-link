@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b1120" />
+    <title>PocketLink</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="dot" id="status-dot"></span>
+          <div>
+            <div class="brand-title">PocketLink</div>
+            <div class="brand-sub" id="pc-name">Connecting…</div>
+          </div>
+        </div>
+        <span class="status-badge" id="status-badge">Connecting</span>
+      </header>
+
+      <div class="banner banner-error hidden" id="fatal-banner"></div>
+
+      <main class="content">
+        <!-- REMOTE TAB -->
+        <section class="tab-panel active" id="panel-remote">
+          <div class="banner banner-warn hidden" id="control-disabled-banner">
+            Remote control is currently disabled on the PC.
+          </div>
+
+          <div class="trackpad" id="trackpad" aria-label="Touch trackpad">
+            <div class="trackpad-hint">
+              1 finger: move / tap click &bull; 2 fingers: scroll / tap right-click
+            </div>
+          </div>
+
+          <div class="mouse-buttons">
+            <button type="button" class="btn" id="btn-left-click">Left Click</button>
+            <button type="button" class="btn" id="btn-drag-toggle" aria-pressed="false">
+              Drag: Off
+            </button>
+            <button type="button" class="btn" id="btn-right-click">Right Click</button>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Type on PC</div>
+            <div class="inline-form">
+              <input
+                type="text"
+                id="type-input"
+                class="input"
+                placeholder="Type text to send…"
+                autocomplete="off"
+              />
+              <button type="button" class="btn btn-primary" id="btn-type-send">Send</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Keys &amp; Shortcuts</div>
+            <div class="key-grid">
+              <button type="button" class="key-btn" data-key="escape">Esc</button>
+              <button type="button" class="key-btn" data-key="tab">Tab</button>
+              <button type="button" class="key-btn" data-key="backspace">Bksp</button>
+              <button type="button" class="key-btn" data-key="delete">Del</button>
+              <button type="button" class="key-btn" data-key="enter">Enter</button>
+            </div>
+
+            <div class="arrow-grid">
+              <span></span>
+              <button type="button" class="key-btn" data-key="up" aria-label="Up">▲</button>
+              <span></span>
+              <button type="button" class="key-btn" data-key="left" aria-label="Left">◀</button>
+              <button type="button" class="key-btn" data-key="down" aria-label="Down">▼</button>
+              <button type="button" class="key-btn" data-key="right" aria-label="Right">▶</button>
+            </div>
+
+            <div class="shortcut-grid">
+              <button type="button" class="key-btn" data-key="c" data-mod="mod">Copy</button>
+              <button type="button" class="key-btn" data-key="v" data-mod="mod">Paste</button>
+              <button type="button" class="key-btn" data-key="x" data-mod="mod">Cut</button>
+              <button type="button" class="key-btn" data-key="z" data-mod="mod">Undo</button>
+              <button type="button" class="key-btn" data-key="a" data-mod="mod">Select All</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Media</div>
+            <div class="media-grid">
+              <button type="button" class="key-btn" data-media="prev">⏮ Prev</button>
+              <button type="button" class="key-btn" data-media="playpause">⏯ Play/Pause</button>
+              <button type="button" class="key-btn" data-media="next">⏭ Next</button>
+              <button type="button" class="key-btn" data-media="mute">🔇 Mute</button>
+              <button type="button" class="key-btn" data-media="voldown">🔉 Vol -</button>
+              <button type="button" class="key-btn" data-media="volup">🔊 Vol +</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TEXT & CLIPBOARD TAB -->
+        <section class="tab-panel" id="panel-text">
+          <div class="card">
+            <div class="card-label">Send to PC</div>
+            <textarea
+              id="text-input"
+              class="textarea"
+              placeholder="Paste a link, note, or snippet…"
+            ></textarea>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="btn-send-note">
+                Send as note
+              </button>
+              <button type="button" class="btn" id="btn-set-clip">Set PC clipboard</button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-full" id="btn-get-clip">
+                Get PC clipboard
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Received from PC</div>
+            <div id="received-empty" class="empty">
+              Text and clipboard items from your PC will appear here.
+            </div>
+            <div id="received-list" class="item-list"></div>
+          </div>
+        </section>
+
+        <!-- FILES TAB -->
+        <section class="tab-panel" id="panel-files">
+          <div class="card">
+            <div class="card-label">Upload to PC</div>
+            <label class="upload-btn" for="file-picker">
+              Choose files or photos
+              <input type="file" id="file-picker" multiple hidden />
+            </label>
+            <div id="upload-list" class="item-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Shared from PC</div>
+            <div id="shared-empty" class="empty">
+              Files shared on your PC will appear here for download.
+            </div>
+            <div id="shared-list" class="item-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="tabbar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="remote" role="tab">Remote</button>
+        <button type="button" class="tab-btn" data-tab="text" role="tab">Text</button>
+        <button type="button" class="tab-btn" data-tab="files" role="tab">Files</button>
+      </nav>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
